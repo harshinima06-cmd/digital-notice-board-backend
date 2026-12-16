@@ -4,6 +4,7 @@ import cors from "cors";
 import path from "path";
 import { fileURLToPath } from "url";
 import dns from "dns";
+import mongoose from "mongoose";
 
 import connectDB from "./config/db.js";
 import adminRoutes from "./routes/adminRoutes.js";
@@ -38,6 +39,14 @@ app.use("/api/notice", noticeRoutes);
 // ================== TEST ROUTE ==================
 app.get("/", (req, res) => {
   res.send("Digital Notice Board API is running...");
+});
+app.get("/health", async (req, res) => {
+  try {
+    await mongoose.connection.db.admin().ping();
+    res.send("OK");
+  } catch {
+    res.status(500).send("DB down");
+  }
 });
 
 // ================== 404 HANDLER ==================
