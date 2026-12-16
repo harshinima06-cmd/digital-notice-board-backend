@@ -9,14 +9,15 @@ import {
 } from "../controllers/noticeController.js";
 import { protect, adminOnly, studentOnly } from "../middleware/authMiddleware.js";
 import upload from "../middleware/uploadMiddleware.js";
+import cloudinaryUpload from "../middleware/cloudinaryUpload.js";
 
 const router = express.Router();
 
 // ================== ADMIN ROUTES (Notice CRUD) ==================
 // upload.single("file") = Multer middleware, "file" is the field name from frontend form
-router.post("/", protect, adminOnly, upload.single("file"), addNotice);
+router.post("/", protect, adminOnly, upload.single("file"), cloudinaryUpload, addNotice);
 router.get("/all", protect, adminOnly, getAllNotices);
-router.put("/:id", protect, adminOnly, upload.single("file"), updateNotice);
+router.put("/:id", protect, adminOnly, upload.single("file"), cloudinaryUpload, updateNotice);
 router.delete("/:id", protect, adminOnly, deleteNotice);
 
 // ================== STUDENT ROUTES (View only) ==================

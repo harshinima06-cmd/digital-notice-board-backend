@@ -135,6 +135,7 @@ function requireAuth(requiredRole) {
  */
 function getFileUrl(filePath) {
   if (!filePath) return null;
+  if (filePath.startsWith("http")) return filePath;
   const serverBaseUrl = API_BASE_URL.replace("/api", "");
   return `${serverBaseUrl}/${filePath}`;
 }
